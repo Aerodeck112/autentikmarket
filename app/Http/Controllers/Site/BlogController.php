@@ -5,13 +5,22 @@ namespace App\Http\Controllers\Site;
 use App\Http\Controllers\Controller;
 use App\Models\BlogPost;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class BlogController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        return view('site.blog.index', ['posts' => BlogPost::published()->latest('published_at')->paginate(12)]);
+        $tag = trim(mb_strtolower((string) $request->input('tag')));
+
+        return view('site.blog.index', [
+            'posts' => BlogPost::published()->when($tag, fn ($q) => $q->where('tags', 'like', '%'.$tag.'%'))
+                ->orderByDesc('is_featured')->latest('published_at')->paginate(12)->withQueryString(),
+            'tags' => BlogPost::published()->whereNotNull('tags')->pluck('tags')
+                ->flatMap(fn ($t) => array_map('trim', explode(',', $t)))->filter()->countBy()->sortDesc()->keys()->take(15),
+            'tag' => $tag,
+        ]);
     }
 
     public function show(string $slug): View|RedirectResponse
@@ -27,7 +36,7 @@ class BlogController extends Controller
             return redirect(lroute('blog.show', $other->slugFor($locale)), 301);
         }
 
-        $post->load(['event.photos', 'photos']);
+        $post->load(['event.photos', 'photos', 'author']);
         $related = BlogPost::published()->whereKeyNot($post->id)->latest('published_at')->limit(3)->get();
 
         return view('site.blog.show', compact('post', 'related'));

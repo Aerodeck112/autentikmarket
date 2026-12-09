@@ -216,6 +216,27 @@
         </section>
     @endif
 
+    {{-- DIN BLOG --}}
+    @if ($posts->isNotEmpty())
+        <section class="container-site mt-24">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div><p class="eyebrow">{{ __('Din blog') }}</p><h2 class="mt-3 text-4xl">{{ __('Povești din târg') }}</h2></div>
+                <a href="{{ lroute('blog.index') }}" class="btn-ghost btn-sm">{{ __('Toate articolele') }} →</a>
+            </div>
+            <div class="mt-8 grid gap-6 md:grid-cols-3">
+                @foreach ($posts as $post)
+                    <a href="{{ lroute('blog.show', $post->slugFor()) }}" class="group">
+                        <div class="aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] bg-sand">
+                            @if ($post->coverUrl())<img src="{{ $post->coverUrl() }}" alt="" loading="lazy" class="size-full object-cover transition duration-500 group-hover:scale-105">@endif
+                        </div>
+                        <p class="mt-3 text-xs uppercase tracking-wider text-ink-soft">{{ format_date_local($post->published_at) }}</p>
+                        <h3 class="mt-1 text-xl leading-snug group-hover:text-clay">{{ $post->t('title') }}</h3>
+                    </a>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
     {{-- 10. AUTENTIK SHOP (extern) + 11. NEWSLETTER --}}
     <section class="container-site mt-24 grid gap-6 lg:grid-cols-2">
         @if ($shopUrl)

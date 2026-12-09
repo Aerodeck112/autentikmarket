@@ -104,6 +104,22 @@
     .prose-am h2 { @apply mt-8 mb-3 text-2xl text-ink; }
     .prose-am ul { @apply mb-4 list-disc pl-6; }
     .prose-am a { @apply text-clay underline underline-offset-4; }
+    .prose-am h3 { @apply mt-6 mb-2 text-xl text-ink; }
+    .prose-am ol { @apply mb-4 list-decimal pl-6; }
+    .prose-am li > p { @apply mb-1; }
+    .prose-am blockquote { @apply my-6 border-l-4 border-honey bg-cream/60 py-2 pl-5 pr-3 font-display text-xl leading-snug text-ink; }
+    .prose-am strong { @apply font-semibold text-ink; }
+    .prose-am hr { @apply my-8 border-line; }
+    .prose-am img { @apply my-6 h-auto w-full rounded-2xl; }
+    .prose-am iframe { @apply my-6 aspect-video h-auto w-full rounded-2xl; }
+    .prose-am code { @apply rounded bg-sand px-1.5 py-0.5 text-sm; }
+
+    /* Editorul vizual din CRM (blog) */
+    .rich-editor-area { @apply min-h-[22rem] px-4 py-3 outline-none; }
+    .rich-editor-area p.is-editor-empty:first-child::before { content: attr(data-placeholder); @apply pointer-events-none float-left h-0 text-ink-soft/60; }
+    .rich-editor-area .ProseMirror-selectednode { @apply ring-2 ring-honey; }
+    .rte-btn { @apply grid h-8 min-w-8 place-items-center rounded-lg px-2 text-sm text-ink-soft transition hover:bg-sand hover:text-ink; }
+    .rte-btn-on { @apply bg-forest text-cream hover:bg-forest hover:text-cream; }
 
     .chip { @apply inline-flex items-center rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-medium text-ink-soft transition hover:border-forest hover:text-forest; }
     .chip-active { @apply border-forest bg-forest text-cream hover:text-cream; }

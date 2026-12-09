@@ -4,6 +4,7 @@ import { mapEditor } from './map-editor';
 import { qrScanner } from './qr-scanner';
 import { updateRunner } from './update-runner';
 import { countdown } from './countdown';
+import { richEditor } from './rich-editor';
 
 window.Alpine = Alpine;
 
@@ -12,6 +13,7 @@ Alpine.data('mapEditor', mapEditor);
 Alpine.data('qrScanner', qrScanner);
 Alpine.data('updateRunner', updateRunner);
 Alpine.data('countdown', countdown);
+Alpine.data('richEditor', richEditor);
 
 // Fetch JSON cu CSRF (toate apelurile AJAX trec prin Laravel CSRF).
 window.amFetch = async (url, options = {}) => {

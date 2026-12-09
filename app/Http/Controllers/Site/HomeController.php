@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
+use App\Models\BlogPost;
 use App\Models\Event;
 use App\Models\Media;
 use App\Models\Producer;
@@ -26,6 +27,7 @@ class HomeController extends Controller
                     ->latest('approved_at')->limit(8)->get(),
                 'producersCount' => Producer::publicListing()->count(),
                 'categories' => ProducerCategory::where('active', true)->withCount(['producers' => fn ($q) => $q->publicListing()])->orderBy('sort_order')->get(),
+                'posts' => BlogPost::published()->orderByDesc('is_featured')->latest('published_at')->limit(3)->get(),
                 'gallery' => Media::where('collection', 'event_photos')->latest('id')->limit(8)->get(),
                 // Păreri despre târg (vizitatori și producători) + recenzii ale producătorilor publici.
                 'reviews' => Review::approved()->with(['user.producer', 'producer', 'event'])->whereNotNull('body')

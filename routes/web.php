@@ -336,6 +336,13 @@ Route::middleware(['auth', 'can:crm.access'])->prefix('crm')->name('crm.')->grou
         Route::put('/blog/{post}', [Crm\BlogController::class, 'update'])->name('blog.update');
         Route::post('/blog/{post}/status', [Crm\BlogController::class, 'status'])->name('blog.status');
         Route::post('/blog/from-event/{event}', [Crm\BlogController::class, 'fromEvent'])->name('blog.from-event');
+        Route::post('/blog/images', [Crm\BlogController::class, 'uploadImage'])->middleware('throttle:60,1')->name('blog.images');
+        Route::get('/blog/{post}/preview', [Crm\BlogController::class, 'preview'])->name('blog.preview');
+        Route::post('/blog/{post}/duplicate', [Crm\BlogController::class, 'duplicate'])->name('blog.duplicate');
+        Route::delete('/blog/{post}', [Crm\BlogController::class, 'destroy'])->name('blog.destroy');
+        Route::post('/blog/{post}/photos', [Crm\BlogController::class, 'uploadPhotos'])->name('blog.photos');
+        Route::put('/blog/{post}/photos/{media}', [Crm\BlogController::class, 'updatePhoto'])->name('blog.photos.update');
+        Route::delete('/blog/{post}/photos/{media}', [Crm\BlogController::class, 'deletePhoto'])->name('blog.photos.destroy');
     });
 
     // Automatizări & notificări

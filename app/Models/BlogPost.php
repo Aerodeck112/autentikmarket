@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\BlogStatus;
 use App\Models\Concerns\HasTranslations;
+use App\Support\RichText;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -20,6 +21,7 @@ class BlogPost extends Model
     protected $casts = [
         'status' => BlogStatus::class,
         'published_at' => 'datetime',
+        'is_featured' => 'boolean',
     ];
 
     protected static function booted(): void
@@ -55,6 +57,22 @@ class BlogPost extends Model
         $locale ??= app()->getLocale();
 
         return $locale === 'hu' ? $this->slug_hu : $this->slug_ro;
+    }
+
+    /** @return list<string> */
+    public function tagList(): array
+    {
+        return array_values(array_filter(array_map('trim', explode(',', (string) $this->tags))));
+    }
+
+    public function bodyHtml(?string $locale = null): string
+    {
+        return RichText::render($this->t('body', $locale));
+    }
+
+    public function readingMinutes(?string $locale = null): int
+    {
+        return RichText::readingMinutes($this->t('body', $locale));
     }
 
     public function coverUrl(): ?string

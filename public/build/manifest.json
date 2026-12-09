@@ -47,8 +47,68 @@
     "file": "assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
     "src": "node_modules/@fontsource-variable/oswald/files/oswald-vietnamese-wght-normal.woff2"
   },
+  "node_modules/@tiptap/core/dist/index.js": {
+    "file": "assets/dist-D42fTewn.js",
+    "name": "dist",
+    "src": "node_modules/@tiptap/core/dist/index.js",
+    "isDynamicEntry": true
+  },
+  "node_modules/@tiptap/extension-image/dist/index.js": {
+    "file": "assets/dist-BaSGrt1c.js",
+    "name": "dist",
+    "src": "node_modules/@tiptap/extension-image/dist/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@tiptap/core/dist/index.js"
+    ]
+  },
+  "node_modules/@tiptap/extension-link/dist/index.js": {
+    "file": "assets/dist-DKJpxurE.js",
+    "name": "dist",
+    "src": "node_modules/@tiptap/extension-link/dist/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@tiptap/core/dist/index.js"
+    ]
+  },
+  "node_modules/@tiptap/extension-placeholder/dist/index.js": {
+    "file": "assets/dist-H7Z60mKG.js",
+    "name": "dist",
+    "src": "node_modules/@tiptap/extension-placeholder/dist/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@tiptap/core/dist/index.js"
+    ]
+  },
+  "node_modules/@tiptap/extension-text-align/dist/index.js": {
+    "file": "assets/dist-BeU7f59X.js",
+    "name": "dist",
+    "src": "node_modules/@tiptap/extension-text-align/dist/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@tiptap/core/dist/index.js"
+    ]
+  },
+  "node_modules/@tiptap/extension-youtube/dist/index.js": {
+    "file": "assets/dist-Bp4P0Lie.js",
+    "name": "dist",
+    "src": "node_modules/@tiptap/extension-youtube/dist/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@tiptap/core/dist/index.js"
+    ]
+  },
+  "node_modules/@tiptap/starter-kit/dist/index.js": {
+    "file": "assets/dist-CalX8oPZ.js",
+    "name": "dist",
+    "src": "node_modules/@tiptap/starter-kit/dist/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@tiptap/core/dist/index.js"
+    ]
+  },
   "node_modules/jsqr/dist/jsQR.js": {
-    "file": "assets/jsQR-B39TXRj_.js",
+    "file": "assets/jsQR-D5qw4d6A.js",
     "name": "jsQR",
     "src": "node_modules/jsqr/dist/jsQR.js",
     "isDynamicEntry": true,
@@ -57,7 +117,7 @@
     ]
   },
   "resources/css/app.css": {
-    "file": "assets/app-DNJKPec3.css",
+    "file": "assets/app-DxvBEvKu.css",
     "name": "app",
     "names": [
       "app.css"
@@ -80,12 +140,19 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-C8SsWUYs.js",
+    "file": "assets/app-BP13AAIl.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "dynamicImports": [
-      "node_modules/jsqr/dist/jsQR.js"
+      "node_modules/jsqr/dist/jsQR.js",
+      "node_modules/@tiptap/core/dist/index.js",
+      "node_modules/@tiptap/starter-kit/dist/index.js",
+      "node_modules/@tiptap/extension-link/dist/index.js",
+      "node_modules/@tiptap/extension-image/dist/index.js",
+      "node_modules/@tiptap/extension-youtube/dist/index.js",
+      "node_modules/@tiptap/extension-placeholder/dist/index.js",
+      "node_modules/@tiptap/extension-text-align/dist/index.js"
     ]
   }
 }
