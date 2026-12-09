@@ -28,6 +28,7 @@
             ['account.index', __('Acasă'), 'M3 12l9-9 9 9M5 10v10h14V10'],
             ['account.card', __('Card'), 'M3 7h18v10H3zM3 11h18'],
             ['account.history', __('Istoric'), 'M12 8v4l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z'],
+            ['account.reviews', __('Recenzii'), 'M12 3l2.7 5.6 6.3.9-4.5 4.4 1 6.1L12 17l-5.5 3 1-6.1L3 9.5l6.3-.9z'],
             ['account.raffles', __('Tombole'), 'M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7S10 2 7.5 3.5 9 7 12 7zm0 0s2-5 4.5-3.5S15 7 12 7z'],
             ['account.profile', __('Profil'), 'M12 12a4 4 0 100-8 4 4 0 000 8zm-7 9a7 7 0 0114 0'],
         ];
@@ -48,7 +49,7 @@
             </div>
             <div x-data="{ open: false }" class="relative">
                 <button @click="open = !open" class="flex items-center gap-2 rounded-full border border-line bg-white py-1 pl-1 pr-3 text-sm">
-                    <span class="grid size-8 place-items-center rounded-full bg-forest text-xs font-bold text-cream">{{ mb_substr($user->first_name, 0, 1) }}{{ mb_substr($user->last_name, 0, 1) }}</span>
+                    <span class="grid size-8 place-items-center overflow-hidden rounded-full bg-forest text-xs font-bold text-cream">@if ($user->avatarUrl())<img src="{{ $user->avatarUrl() }}" alt="" class="size-full object-cover">@else{{ mb_substr($user->first_name, 0, 1) }}{{ mb_substr($user->last_name, 0, 1) }}@endif</span>
                     <span class="hidden max-w-32 truncate sm:inline">{{ $user->first_name }}</span>
                 </button>
                 <div x-show="open" x-cloak @click.outside="open = false" x-transition class="absolute right-0 mt-2 w-56 overflow-hidden rounded-2xl border border-line bg-white py-1 text-sm shadow-[var(--shadow-lift)]">

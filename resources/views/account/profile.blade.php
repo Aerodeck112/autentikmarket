@@ -1,7 +1,7 @@
 <x-layouts.app :title="__('Profil')">
     <h1 class="text-3xl sm:text-4xl">{{ __('Profilul meu') }}</h1>
     <div class="mt-8 grid gap-6 lg:grid-cols-2">
-        <form method="POST" action="{{ route('account.profile.update') }}" class="card card-pad space-y-4">
+        <form method="POST" action="{{ route('account.profile.update') }}" enctype="multipart/form-data" class="card card-pad space-y-4">
             @csrf @method('PUT')
             <h2 class="text-xl">{{ __('Date personale') }}</h2>
             <div class="grid gap-4 sm:grid-cols-2">
@@ -11,6 +11,7 @@
                 <x-input name="phone" :label="__('Telefon')" :value="$user->phone" :help="__('Te poți autentifica și cu numărul de telefon.')" />
                 <x-input name="city" :label="__('Localitate')" :value="$user->city" class="sm:col-span-2" />
             </div>
+            <x-profile-fields :user="$user" />
             <x-select name="preferred_language" :label="__('Limba de comunicare')" :options="['ro' => 'Română', 'hu' => 'Magyar']" :value="$user->preferredLanguage()->value" :help="__('Toate mesajele automate îți vor fi trimise în această limbă.')" required />
             <p class="text-xs text-ink-soft">{{ __('Cont creat la') }}: {{ $user->created_at->format('d.m.Y') }} · {{ $user->member_code }}</p>
             <button class="btn-primary">{{ __('Salvează') }}</button>

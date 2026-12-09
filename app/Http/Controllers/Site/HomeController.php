@@ -27,7 +27,14 @@ class HomeController extends Controller
                 'producersCount' => Producer::publicListing()->count(),
                 'categories' => ProducerCategory::where('active', true)->withCount(['producers' => fn ($q) => $q->publicListing()])->orderBy('sort_order')->get(),
                 'gallery' => Media::where('collection', 'event_photos')->latest('id')->limit(8)->get(),
-                'reviews' => Review::approved()->with(['user', 'producer'])->whereNotNull('body')->latest('moderated_at')->limit(3)->get(),
+                // Păreri despre târg (vizitatori și producători) + recenzii ale producătorilor publici.
+                'reviews' => Review::approved()->with(['user.producer', 'producer', 'event'])->whereNotNull('body')
+                    ->where(fn ($q) => $q->whereNull('producer_id')->orWhereHas('producer', fn ($p) => $p->publicListing()))
+                    ->orderByRaw('case when producer_id is null then 0 else 1 end')->latest('moderated_at')->limit(6)->get(),
+                'fairRating' => [
+                    'avg' => round((float) Review::approved()->aboutEvents()->avg('rating'), 1),
+                    'count' => Review::approved()->aboutEvents()->count(),
+                ],
             ];
         })();
 

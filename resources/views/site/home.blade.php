@@ -180,16 +180,36 @@
         </section>
     @endif
 
-    {{-- 9. RECENZII --}}
+    {{-- 9. RECENZII: despre târg (vizitatori și producători) + despre producători --}}
     @if ($reviews->isNotEmpty())
         <section class="container-site mt-24">
-            <p class="eyebrow">{{ __('Ce spun vizitatorii') }}</p>
-            <div class="mt-8 grid gap-6 md:grid-cols-3">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <p class="eyebrow">{{ __('Ce spun vizitatorii și producătorii') }}</p>
+                    @if ($fairRating['count'] > 0)
+                        <p class="mt-3 font-display text-3xl"><span class="text-honey">★</span> {{ number_format($fairRating['avg'], 1) }} <span class="text-lg text-ink-soft">{{ trans_choice(':n părere despre târg|:n păreri despre târg', $fairRating['count'], ['n' => $fairRating['count']]) }}</span></p>
+                    @endif
+                </div>
+                <a href="{{ lroute('reviews.index') }}" class="btn-ghost btn-sm">{{ __('Toate recenziile') }} →</a>
+            </div>
+            <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 @foreach ($reviews as $review)
                     <figure class="card card-pad flex flex-col">
-                        @include('site.partials.stars', ['rating' => $review->rating])
+                        <div class="flex items-center justify-between gap-2">
+                            @include('site.partials.stars', ['rating' => $review->rating])
+                            <span @class(['rounded-full px-2.5 py-0.5 text-[11px] font-semibold', 'bg-honey/30 text-ink' => $review->byProducer(), 'bg-sand text-ink-soft' => ! $review->byProducer()])>{{ $review->byProducer() ? __('Producător') : __('Vizitator') }}</span>
+                        </div>
                         <blockquote class="mt-4 flex-1 font-display text-lg leading-snug text-ink">„{{ Str::limit($review->body, 220) }}”</blockquote>
-                        <figcaption class="mt-5 text-sm text-ink-soft">{{ $review->authorDisplayName() }} · <a href="{{ lroute('producers.show', $review->producer->slug) }}" class="text-clay hover:underline">{{ $review->producer->brand_name }}</a></figcaption>
+                        <figcaption class="mt-5 flex items-center gap-3 text-sm text-ink-soft">
+                            @if ($review->user?->avatarUrl())<img src="{{ $review->user->avatarUrl() }}" alt="" class="size-9 rounded-full object-cover">@endif
+                            <span>{{ $review->authorDisplayName() }} ·
+                                @if ($review->isEventReview())
+                                    {{ __('despre târg') }}@if ($review->event) · {{ format_date_local($review->event->event_date) }}@endif
+                                @else
+                                    <a href="{{ lroute('producers.show', $review->producer->slug) }}" class="text-clay hover:underline">{{ $review->producer->brand_name }}</a>
+                                @endif
+                            </span>
+                        </figcaption>
                     </figure>
                 @endforeach
             </div>

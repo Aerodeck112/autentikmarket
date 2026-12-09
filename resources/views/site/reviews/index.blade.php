@@ -16,7 +16,12 @@
                         @if ($review->body)<blockquote class="mt-3 text-ink">„{{ $review->body }}”</blockquote>@endif
                         @if ($review->photoUrl())<img src="{{ $review->photoUrl() }}" alt="" loading="lazy" class="mt-3 w-full rounded-xl object-cover">@endif
                         <figcaption class="mt-4 text-sm text-ink-soft">
-                            {{ $review->authorDisplayName() }} → <a href="{{ lroute('producers.show', $review->producer->slug) }}" class="text-clay hover:underline">{{ $review->producer->brand_name }}</a>
+                            {{ $review->authorDisplayName() }}@if ($review->byProducer()) ({{ __('producător') }})@endif →
+                            @if ($review->isEventReview())
+                                <span class="font-semibold text-ink">{{ __('despre târg') }}</span>
+                            @else
+                                <a href="{{ lroute('producers.show', $review->producer->slug) }}" class="text-clay hover:underline">{{ $review->producer->brand_name }}</a>
+                            @endif
                             @if ($review->event)<span class="block text-xs">{{ $review->event->t('title') }}, {{ format_date_local($review->event->event_date) }}</span>@endif
                         </figcaption>
                     </figure>

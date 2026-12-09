@@ -6,6 +6,7 @@ use App\Enums\ConsentType;
 use App\Enums\Language;
 use App\Http\Controllers\Controller;
 use App\Models\Consent;
+use App\Models\User;
 use App\Services\AuditLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -34,7 +35,10 @@ class ProfileController extends Controller
             'phone' => ['nullable', 'required_without:email', 'string', 'max:40', 'regex:/^[0-9 +().-]{6,40}$/'],
             'city' => ['nullable', 'string', 'max:120'],
             'preferred_language' => ['required', Rule::enum(Language::class)],
+            ...User::profileRules(),
         ]);
+        $user->updateAvatar($request->file('avatar'), $request->boolean('remove_avatar'));
+        unset($data['avatar'], $data['remove_avatar']);
 
         $email = isset($data['email']) ? strtolower($data['email']) : null;
         $emailChanged = $email !== $user->email;

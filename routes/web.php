@@ -121,6 +121,9 @@ Route::middleware('auth')->prefix('account')->name('account.')->group(function (
     Route::get('/raffles', [Account\RaffleController::class, 'index'])->name('raffles');
     Route::post('/raffles/{raffle}/enter', [Account\RaffleController::class, 'enter'])->middleware('verified')->name('raffles.enter');
     Route::get('/reviews', [Account\ReviewController::class, 'index'])->name('reviews');
+    Route::post('/reviews/claim', [Account\ReviewController::class, 'claim'])->middleware('throttle:forms')->name('reviews.claim');
+    Route::get('/reviews/event/{event}', [Account\EventReviewController::class, 'create'])->name('reviews.event');
+    Route::post('/reviews/event/{event}', [Account\EventReviewController::class, 'store'])->middleware('throttle:forms')->name('reviews.event.store');
     Route::get('/notifications', [Account\AccountController::class, 'notifications'])->name('notifications');
     Route::get('/profile', [Account\ProfileController::class, 'edit'])->name('profile');
     Route::put('/profile', [Account\ProfileController::class, 'update'])->name('profile.update');

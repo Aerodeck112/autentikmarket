@@ -18,7 +18,7 @@ class ReviewController extends Controller
         $status = $request->input('status', 'pending');
 
         return view('crm.reviews.index', [
-            'reviews' => Review::with(['user', 'producer', 'event', 'moderator'])->where('status', $status)->latest('id')->paginate(30)->withQueryString(),
+            'reviews' => Review::with(['user.producer', 'producer', 'event', 'moderator'])->where('status', $status)->latest('id')->paginate(30)->withQueryString(),
             'status' => $status,
             'counts' => Review::selectRaw('status, count(*) c')->groupBy('status')->pluck('c', 'status'),
         ]);

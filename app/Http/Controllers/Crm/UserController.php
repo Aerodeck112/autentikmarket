@@ -53,6 +53,7 @@ class UserController extends Controller
             'preferred_language' => ['required', Rule::enum(Language::class)],
             'is_active' => ['nullable', 'boolean'],
             'new_password' => ['nullable', 'confirmed', Password::defaults()],
+            ...User::profileRules(),
         ], ['email.required_without' => __('Completează cel puțin e-mailul sau telefonul.')]);
         $active = $request->boolean('is_active');
         if ($user->is($request->user()) && ! $active) {
@@ -64,7 +65,9 @@ class UserController extends Controller
             'email' => isset($data['email']) ? strtolower($data['email']) : null,
             'phone' => $data['phone'] ?? null, 'city' => $data['city'] ?? null,
             'preferred_language' => $data['preferred_language'], 'is_active' => $active,
+            'bio' => $data['bio'] ?? null,
         ]);
+        $user->updateAvatar($request->file('avatar'), $request->boolean('remove_avatar'));
         if ($user->isDirty('email')) {
             $user->email_verified_at = null;
         }

@@ -7,6 +7,7 @@ use App\Enums\Language;
 use App\Models\Concerns\HasUuid;
 use App\Services\Notifications\NotificationService;
 use App\Support\Phone;
+use App\Support\Uploads;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Collection;
@@ -15,7 +16,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 
@@ -24,7 +27,7 @@ class User extends Authenticatable implements HasPreferredLanguage, MustVerifyEm
     /** @use HasFactory<UserFactory> */
     use HasFactory, HasUuid, Notifiable;
 
-    protected $guarded = ['id', 'uuid', 'member_code', 'card_token', 'remember_token', 'phone_key'];
+    protected $guarded = ['id', 'uuid', 'member_code', 'card_token', 'remember_token', 'phone_key', 'avatar_path'];
 
     protected $hidden = ['password', 'remember_token', 'card_token'];
 
@@ -65,6 +68,33 @@ class User extends Authenticatable implements HasPreferredLanguage, MustVerifyEm
                 $user->phone_key = Phone::key($user->phone);
             }
         });
+    }
+
+    public function avatarUrl(): ?string
+    {
+        return $this->avatar_path ? Storage::disk('public')->url($this->avatar_path) : null;
+    }
+
+    /** Poza de profil: încărcare nouă sau ștergere (titularul sau super adminul). */
+    public function updateAvatar(?UploadedFile $file, bool $remove = false): void
+    {
+        if (($file || $remove) && $this->avatar_path) {
+            Storage::disk('public')->delete($this->avatar_path);
+            $this->avatar_path = null;
+        }
+        if ($file) {
+            $this->avatar_path = Uploads::storeImage($file, 'avatars');
+        }
+    }
+
+    /** Regulile câmpurilor de profil (descriere + poză), comune tuturor formularelor de cont. */
+    public static function profileRules(): array
+    {
+        return [
+            'bio' => ['nullable', 'string', 'max:1000'],
+            'avatar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.config('autentik.uploads.image_max_kb'), 'dimensions:min_width=100,min_height=100'],
+            'remove_avatar' => ['nullable', 'boolean'],
+        ];
     }
 
     /**

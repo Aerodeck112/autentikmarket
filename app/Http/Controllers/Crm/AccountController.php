@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Crm;
 
 use App\Enums\Language;
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use App\Services\AuditLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -28,7 +29,10 @@ class AccountController extends Controller
             'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'phone' => ['nullable', 'string', 'max:40', 'regex:/^[0-9 +().-]{6,40}$/'],
             'preferred_language' => ['required', Rule::enum(Language::class)],
+            ...User::profileRules(),
         ]);
+        $user->updateAvatar($request->file('avatar'), $request->boolean('remove_avatar'));
+        unset($data['avatar'], $data['remove_avatar']);
         $old = $user->only(['email', 'phone']);
         $user->fill(['email' => strtolower($data['email'])] + $data)->save();
         $request->session()->put('locale', $user->preferredLanguage()->value);

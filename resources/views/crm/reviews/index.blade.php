@@ -9,8 +9,8 @@
             <div class="card card-pad">
                 <div class="flex items-start justify-between gap-3">
                     <div>
-                        <p class="font-medium">{{ $r->producer->brand_name }}</p>
-                        <p class="text-xs text-ink-soft">{{ $r->user->name }} <x-lang-badge :lang="$r->language" /> · {{ $r->event?->title_ro }} · {{ $r->created_at->format('d.m.Y') }}</p>
+                        <p class="font-medium">@if ($r->isEventReview())<span class="rounded-full bg-sand px-2 text-[10px] font-semibold uppercase">{{ __('Târg') }}</span> @endif{{ $r->subjectLabel() }}</p>
+                        <p class="text-xs text-ink-soft">{{ $r->user->name }}@if ($r->byProducer()) ({{ __('producător') }}: {{ $r->user->producer?->brand_name }})@endif <x-lang-badge :lang="$r->language" /> · {{ $r->event?->title_ro }} · {{ $r->created_at->format('d.m.Y') }}</p>
                     </div>
                     @include('site.partials.stars', ['rating' => $r->rating])
                 </div>

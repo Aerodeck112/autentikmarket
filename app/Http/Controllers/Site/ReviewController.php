@@ -10,8 +10,8 @@ class ReviewController extends Controller
 {
     public function index(): View
     {
-        $reviews = Review::approved()->with(['user', 'producer', 'event'])
-            ->whereHas('producer', fn ($q) => $q->publicListing())
+        $reviews = Review::approved()->with(['user.producer', 'producer', 'event'])
+            ->where(fn ($q) => $q->whereNull('producer_id')->orWhereHas('producer', fn ($p) => $p->publicListing()))
             ->latest('moderated_at')->paginate(18);
 
         return view('site.reviews.index', [

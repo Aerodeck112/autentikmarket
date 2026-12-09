@@ -103,7 +103,7 @@
                     @foreach ($wins as $w)<p class="mt-2 text-sm font-semibold">🏆 {{ $w->raffle->name_ro }} — {{ $w->prize?->name_ro }} <x-status :status="$w->status" /></p>@endforeach
                 </div>
                 <div class="card card-pad"><h2 class="text-lg">{{ __('Recenzii') }}</h2>
-                    @foreach ($reviews as $rv)<p class="mt-2 text-sm">★{{ $rv->rating }} {{ $rv->producer->brand_name }} <x-status :status="$rv->status" /></p>@endforeach
+                    @foreach ($reviews as $rv)<p class="mt-2 text-sm">★{{ $rv->rating }} {{ $rv->subjectLabel() }} <x-status :status="$rv->status" /></p>@endforeach
                 </div>
             </div>
             <div class="card card-pad">

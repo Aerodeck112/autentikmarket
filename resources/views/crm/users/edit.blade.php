@@ -1,7 +1,7 @@
 <x-layouts.crm :title="__('Editează contul').' — '.$account->name">
     <x-slot:breadcrumb><a href="{{ route('crm.users.index', ['role' => 'all']) }}" class="text-sm text-ink-soft hover:text-clay">← {{ __('Utilizatori & roluri') }}</a></x-slot:breadcrumb>
     <div class="grid gap-6 lg:grid-cols-3">
-        <form method="POST" action="{{ route('crm.users.update', $account) }}" class="card card-pad space-y-4 lg:col-span-2">@csrf @method('PUT')
+        <form method="POST" action="{{ route('crm.users.update', $account) }}" enctype="multipart/form-data" class="card card-pad space-y-4 lg:col-span-2">@csrf @method('PUT')
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <h2 class="text-xl">{{ __('Date cont') }}</h2>
                 <p class="font-mono text-sm text-ink-soft">{{ $account->member_code }}</p>
@@ -14,6 +14,7 @@
                 <x-input name="city" :label="__('Localitate')" :value="$account->city" />
                 <x-select name="preferred_language" :label="__('Limba de comunicare')" :options="['ro' => 'Română (RO)', 'hu' => 'Magyar (HU)']" :value="$account->preferredLanguage()->value" required />
             </div>
+            <x-profile-fields :user="$account" />
             <x-checkbox name="is_active" :label="__('Cont activ (se poate autentifica)')" :checked="$account->is_active" />
             <div class="rounded-xl border border-line p-4">
                 <p class="text-sm font-semibold">{{ __('Parolă nouă (opțional)') }}</p>

@@ -28,6 +28,7 @@ class AccountController extends Controller
             'availableRewards' => $user->rewards()->where('status', RewardStatus::Available->value)->with('rule')->get(),
             'upcoming' => Event::upcoming()->limit(2)->get(),
             'lastCheckins' => $user->checkins()->with('event')->latest('checked_in_at')->limit(3)->get(),
+            'pendingReviews' => ReviewController::pendingFor($user)->count(),
         ]);
     }
 
@@ -72,6 +73,7 @@ class AccountController extends Controller
         return view('account.history', [
             'checkins' => $user->checkins()->with('event')->latest('checked_in_at')->paginate(20),
             'interactions' => $user->interactions()->with(['producer', 'event'])->latest('id')->limit(30)->get(),
+            'reviewed' => $user->reviews()->get(['producer_id', 'event_id'])->map(fn ($r) => $r->producer_id.':'.$r->event_id)->all(),
         ]);
     }
 

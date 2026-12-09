@@ -60,6 +60,23 @@
                 </div>
             @endif
 
+            @if ($reviews->isNotEmpty())
+                <h2 class="mt-12 text-3xl">{{ __('Păreri despre această ediție') }} <span class="text-lg text-ink-soft">★ {{ number_format($reviews->avg('rating'), 1) }}</span></h2>
+                <div class="mt-5 grid gap-4 sm:grid-cols-2">
+                    @foreach ($reviews as $review)
+                        <figure class="card card-pad">
+                            <div class="flex items-center justify-between gap-2">
+                                @include('site.partials.stars', ['rating' => $review->rating])
+                                <span class="rounded-full bg-sand px-2 py-0.5 text-[11px] font-semibold text-ink-soft">{{ $review->byProducer() ? __('Producător') : __('Vizitator') }}</span>
+                            </div>
+                            @if ($review->body)<blockquote class="mt-3 text-ink">„{{ $review->body }}”</blockquote>@endif
+                            @if ($review->photoUrl())<img src="{{ $review->photoUrl() }}" alt="" loading="lazy" class="mt-3 h-40 w-full rounded-xl object-cover">@endif
+                            <figcaption class="mt-3 text-sm text-ink-soft">{{ $review->authorDisplayName() }}</figcaption>
+                        </figure>
+                    @endforeach
+                </div>
+            @endif
+
             @if ($event->photos->isNotEmpty())
                 <h2 class="mt-12 text-3xl">{{ __('Galerie') }}</h2>
                 <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -108,6 +125,7 @@
                     <li>💳 {{ __('Arată cardul Autentik la intrare — fiecare vizită contează pentru cadouri.') }}</li>
                     <li>🛍️ {{ __('Adu-ți propria sacoșă și recipiente.') }}</li>
                     <li>🤝 {{ __('Cumpără direct de la producător și scanează codul QR de la stand pentru a lăsa o recenzie.') }}</li>
+                    @if ($event->event_date->lte(today()))<li>⭐ {{ __('Ai fost la această ediție? Spune-ne părerea din contul tău → Recenzii.') }}</li>@endif
                 </ul>
             </div>
         </aside>

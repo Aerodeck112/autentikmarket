@@ -13,6 +13,20 @@
 
     <div class="mt-6">@include('producer._status-steps')</div>
 
+    @php $toReview = \App\Http\Controllers\Account\EventReviewController::reviewable(auth()->user(), 3); @endphp
+    @if ($toReview->isNotEmpty())
+        <div class="card card-pad mt-6">
+            <h2 class="text-xl">{{ __('Cum a fost la târg?') }}</h2>
+            <p class="mt-1 text-sm text-ink-soft">{{ __('Părerea ta ne ajută să facem târgul mai bun și, după moderare, poate apărea pe site.') }}</p>
+            @foreach ($toReview as $e)
+                <div class="mt-3 flex items-center justify-between border-t border-line pt-3 text-sm">
+                    <span>{{ $e->editionLabel() ?? $e->t('title') }} · {{ format_date_local($e->event_date) }}</span>
+                    <a href="{{ route('account.reviews.event', $e) }}" class="btn-accent btn-sm">★ {{ __('Spune-ne părerea') }}</a>
+                </div>
+            @endforeach
+        </div>
+    @endif
+
     @if ($producer->status->value === 'rejected' && $producer->rejection_reason)
         <div class="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">{{ __('Motiv') }}: {{ $producer->rejection_reason }}</div>
     @endif

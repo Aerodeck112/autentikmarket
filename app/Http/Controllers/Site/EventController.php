@@ -55,7 +55,9 @@ class EventController extends Controller
             ->sortBy(fn ($r) => $r->producer->brand_name);
         $raffle = $event->raffles()->whereIn('status', [RaffleStatus::Open->value, RaffleStatus::Closed->value, RaffleStatus::Drawn->value])->with('prizes')->first();
 
-        return view('site.events.show', compact('event', 'producers', 'raffle'));
+        $reviews = $event->reviews()->approved()->whereNull('producer_id')->with('user.producer')->latest('moderated_at')->limit(12)->get();
+
+        return view('site.events.show', compact('event', 'producers', 'raffle', 'reviews'));
     }
 
     /** Harta publică: doar statusuri + producătorii aprobați (fără date personale). */

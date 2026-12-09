@@ -2,11 +2,18 @@
 
 namespace App\Http\Controllers\Account;
 
+use App\Enums\RegistrationStatus;
 use App\Http\Controllers\Controller;
+use App\Models\Event;
+use App\Models\Producer;
 use App\Models\ProducerCustomerInteraction;
 use App\Models\Review;
+use App\Models\User;
+use App\Services\Checkin\InteractionService;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -21,10 +28,58 @@ class ReviewController extends Controller
 
         return view('account.reviews', [
             'reviews' => $user->reviews()->with(['producer', 'event'])->latest('id')->get(),
-            'pending' => $user->interactions()->with(['producer', 'event'])
-                ->whereDoesntHave('producer.reviews', fn ($q) => $q->where('user_id', $user->id)->whereColumn('reviews.event_id', 'producer_customer_interactions.event_id'))
-                ->latest('id')->limit(20)->get(),
+            'pending' => self::pendingFor($user)->with(['producer', 'event'])->latest('id')->limit(100)->get(),
+            'claimable' => $this->claimable($user),
+            'events' => EventReviewController::reviewable($user),
         ]);
+    }
+
+    /** Cumpărăturile clientului fără recenzie (pentru ediția respectivă). */
+    public static function pendingFor(User $user): HasMany
+    {
+        return $user->interactions()
+            ->whereDoesntHave('producer.reviews', fn ($q) => $q->where('user_id', $user->id)->whereColumn('reviews.event_id', 'producer_customer_interactions.event_id'));
+    }
+
+    /**
+     * Edițiile la care clientul a fost (check-in) și producătorii prezenți acolo de la care nu are încă
+     * o cumpărătură înregistrată — pentru „Am cumpărat și de la…”.
+     *
+     * @return array<int, array{label: string, producers: array<int, string>}>
+     */
+    protected function claimable(User $user): array
+    {
+        $bought = $user->interactions()->get(['event_id', 'producer_id'])->groupBy('event_id')->map(fn ($g) => $g->pluck('producer_id')->all());
+        $out = [];
+        $events = Event::whereIn('id', $user->checkins()->select('event_id'))->whereNotIn('status', ['draft', 'cancelled'])
+            ->whereDate('event_date', '<=', today())->orderByDesc('event_date')->limit(24)->get();
+        foreach ($events as $event) {
+            $producers = Producer::whereHas('registrations', fn ($r) => $r->where('event_id', $event->id)->where('status', RegistrationStatus::Approved->value))
+                ->whereNotIn('id', $bought->get($event->id, []))
+                ->where(fn ($q) => $q->whereNull('user_id')->orWhere('user_id', '!=', $user->id))
+                ->orderBy('brand_name')->pluck('brand_name', 'id')->all();
+            if ($producers) {
+                $out[$event->id] = ['label' => $event->shortLabel(), 'producers' => $producers];
+            }
+        }
+
+        return $out;
+    }
+
+    /** „Am cumpărat și de la…”: cumpărătura se înregistrează (sursa customer_claim) și clientul trece la recenzie. */
+    public function claim(Request $request, InteractionService $interactions): RedirectResponse
+    {
+        $user = $request->user();
+        $data = $request->validate([
+            'event_id' => ['required', 'integer'],
+            'producer_id' => ['required', 'integer'],
+        ]);
+        $claimable = $this->claimable($user);
+        abort_unless(isset($claimable[$data['event_id']]['producers'][$data['producer_id']]), 422, __('Poți alege doar producători prezenți la o ediție la care ai fost.'));
+
+        $interaction = $interactions->record(Event::findOrFail($data['event_id']), Producer::findOrFail($data['producer_id']), $user, 'customer_claim');
+
+        return redirect()->to(URL::temporarySignedRoute('reviews.create', now()->addDays(7), ['interaction' => $interaction->id]));
     }
 
     public function create(Request $request, ProducerCustomerInteraction $interaction): View|RedirectResponse

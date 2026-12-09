@@ -109,7 +109,7 @@ class VisitorController extends Controller
             'rewards' => $user->rewards()->with(['rule', 'redemption.operator'])->get(),
             'entries' => $user->raffleEntries()->with('raffle.event')->latest('id')->get(),
             'wins' => $user->raffleWins()->with(['raffle', 'prize'])->get(),
-            'reviews' => $user->reviews()->with('producer')->latest('id')->get(),
+            'reviews' => $user->reviews()->with(['producer', 'event'])->latest('id')->get(),
             'interactions' => $user->interactions()->with(['producer', 'event'])->latest('id')->get(),
             'events' => $this->eventOptions(),
             'producers' => $this->producerOptions(),

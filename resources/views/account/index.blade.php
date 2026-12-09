@@ -29,6 +29,13 @@
                 </div>
             @endif
 
+            @if ($pendingReviews > 0)
+                <a href="{{ route('account.reviews') }}" class="card card-pad flex items-center justify-between gap-4 hover:border-clay">
+                    <span><span class="font-display text-xl">★ {{ trans_choice('Ai :n cumpărătură care așteaptă recenzia ta|Ai :n cumpărături care așteaptă recenzia ta', $pendingReviews, ['n' => $pendingReviews]) }}</span>
+                        <span class="block text-sm text-ink-soft">{{ __('Ajută-i pe ceilalți vizitatori și pe producători.') }}</span></span>
+                    <span class="btn-accent btn-sm shrink-0">{{ __('Scrie recenzia') }}</span>
+                </a>
+            @endif
             <div class="grid gap-4 sm:grid-cols-3">
                 <x-stat :label="__('Vizite')" :value="$user->checkins_count" :href="route('account.history')" />
                 <x-stat :label="__('Recenzii')" :value="$user->reviews_count" :href="route('account.reviews')" />
