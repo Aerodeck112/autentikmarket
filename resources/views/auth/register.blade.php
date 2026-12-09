@@ -56,6 +56,7 @@
                     <x-checkbox name="privacy" :label="$privacyLabel" />
                     <x-checkbox name="newsletter" :label="__('Vreau să primesc newsletterul (opțional)')" />
                     <x-checkbox name="marketing" :label="__('Sunt de acord să primesc comunicări de marketing (opțional)')" />
+                    <x-checkbox name="whatsapp" :label="__('Vreau să primesc anunțuri pe WhatsApp, la numărul de telefon de mai sus (opțional)')" />
                 </div>
 
                 <button class="btn-primary btn-lg w-full">{{ $producer ? __('Creează contul de producător') : __('Creează cardul Autentik') }}</button>

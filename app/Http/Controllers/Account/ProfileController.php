@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Consent;
 use App\Models\User;
 use App\Services\AuditLogger;
+use App\Services\WhatsApp\WhatsAppService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -84,6 +85,10 @@ class ProfileController extends Controller
             }
         }
         $user->save();
+        if ($request->boolean('whatsapp_consent') && ! $user->phone_key) {
+            return back()->with('error', __('Completează întâi numărul de telefon în profil, apoi acceptă mesajele WhatsApp.'));
+        }
+        WhatsAppService::setConsent($user, $request->boolean('whatsapp_consent'), 'profile', $request->ip());
 
         return back()->with('success', __('Preferințele de comunicare au fost salvate.'));
     }

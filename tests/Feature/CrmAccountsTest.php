@@ -155,7 +155,7 @@ class CrmAccountsTest extends TestCase
         $this->assertNull($ilona->email);
         $this->assertTrue($ilona->hasRole('visitor'));
         $this->assertMatchesRegularExpression('/^AM-/', $ilona->member_code);
-        $this->assertSame(4, Consent::where('user_id', $ilona->id)->where('source', 'crm')->count());
+        $this->assertSame(5, Consent::where('user_id', $ilona->id)->where('source', 'crm')->count(), 'termeni, confidențialitate, newsletter, marketing, WhatsApp');
         $this->assertTrue(User::where('phone', '0741 333 444')->firstOrFail()->newsletter);
         $this->assertSame(0, NotificationLog::count(), 'fără e-mail: nimic de trimis');
     }

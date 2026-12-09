@@ -23,6 +23,7 @@
                 <h2 class="text-xl">{{ __('Comunicări (GDPR)') }}</h2>
                 <x-checkbox name="newsletter" :label="__('Newsletter')" :checked="$user->newsletter" :help="__('Anunțuri despre târguri, în limba ta.')" />
                 <x-checkbox name="marketing_consent" :label="__('Comunicări de marketing')" :checked="$user->marketing_consent" :help="__('Oferte și noutăți de la partenerii comunității.')" />
+                <x-checkbox name="whatsapp_consent" :label="__('Mesaje pe WhatsApp')" :checked="$user->whatsapp_consent" :help="__('Anunțuri despre târguri pe WhatsApp, la numărul din profil. Poți răspunde oricând STOP.')" />
                 <button class="btn-ghost btn-sm">{{ __('Salvează preferințele') }}</button>
             </form>
 

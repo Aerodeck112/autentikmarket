@@ -11,6 +11,7 @@
                     <div><dt class="inline text-ink-soft">{{ __('Localitate') }}:</dt> <dd class="inline">{{ $visitor->city ?: '—' }}</dd></div>
                     <div><dt class="inline text-ink-soft">{{ __('Înscris') }}:</dt> <dd class="inline">{{ $visitor->created_at->format('d.m.Y') }}</dd></div>
                     <div><dt class="inline text-ink-soft">Newsletter / Marketing:</dt> <dd class="inline">{{ $visitor->newsletter ? '✓' : '—' }} / {{ $visitor->marketing_consent ? '✓' : '—' }}</dd></div>
+                    <div><dt class="inline text-ink-soft">WhatsApp:</dt> <dd class="inline">{{ $visitor->whatsapp_consent ? __('acceptă') : '—' }}@if ($visitor->whatsapp_status === 'invalid') · <span class="text-red-700">{{ __('numărul nu are WhatsApp') }}</span>@elseif ($visitor->whatsapp_status === 'valid') · <span class="text-emerald-700">{{ __('număr activ pe WhatsApp') }}</span>@endif</dd></div>
                 </dl>
             </div>
             @can('visitors.manage')
@@ -23,6 +24,7 @@
                     <x-select name="preferred_language" :label="__('Limba de comunicare')" :options="['ro' => 'Română (RO)', 'hu' => 'Magyar (HU)']" :value="$visitor->preferredLanguage()->value" />
                     <x-input name="phone" :label="__('Telefon')" :value="$visitor->phone" />
                     <x-input name="city" :label="__('Localitate')" :value="$visitor->city" />
+                    <x-checkbox name="whatsapp_consent" :label="__('Acceptă mesaje pe WhatsApp')" :checked="$visitor->whatsapp_consent" :help="__('Bifează doar dacă persoana a acceptat explicit. Se consemnează ca acord (GDPR).')" />
                     <x-checkbox name="is_active" :label="__('Cont activ')" :checked="$visitor->is_active" />
                     <button class="btn-primary btn-sm">{{ __('Salvează') }}</button>
                 </form>

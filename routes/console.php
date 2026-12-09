@@ -1,6 +1,7 @@
 <?php
 
 use App\Services\Campaigns\CampaignService;
+use App\Services\WhatsApp\WhatsAppService;
 use App\Support\QueueRunner;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
@@ -44,6 +45,9 @@ Schedule::call(fn () => Artisan::call('auth:clear-resets'))->daily()->name('clea
 
 // Campanii e-mail: trimitere treptată, în limita pe oră din CRM (cel mult 15 s pe minut).
 Schedule::call(fn () => app(CampaignService::class)->tick(15))->everyMinute()->name('email-campaigns')->withoutOverlapping(5);
+
+// Campanii WhatsApp: trimitere treptată, în limita pe oră din CRM → WhatsApp → Setări.
+Schedule::call(fn () => app(WhatsAppService::class)->tick(10))->everyMinute()->name('whatsapp-campaigns')->withoutOverlapping(5);
 
 // Coada de joburi (QUEUE_CONNECTION=database) — fără Supervisor. Ultima: rulează până la 45 s.
 Schedule::call(fn () => QueueRunner::run(45))->everyMinute()->name('queue-processing')->withoutOverlapping(5);

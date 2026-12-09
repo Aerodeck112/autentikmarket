@@ -35,6 +35,7 @@ class ProfileController extends Controller
             'city' => ['nullable', 'string', 'max:120'],
             'county' => ['nullable', 'string', 'max:120'],
             'phone' => ['nullable', 'string', 'max:40'],
+            'whatsapp_opt_in' => ['nullable', 'boolean'],
             'email' => ['nullable', 'email', 'max:255'],
             'website' => ['nullable', 'url', 'max:255'],
             'facebook' => ['nullable', 'url', 'max:255'],
@@ -58,6 +59,7 @@ class ProfileController extends Controller
             $data['slug'] = $producer::uniqueSlug($data['brand_name'], $producer->id);
         }
         unset($data['category_ids']);
+        $data['whatsapp_opt_in'] = $request->boolean('whatsapp_opt_in');
         // Limba producătorului NU se schimbă de aici (o administrează CRM-ul / aleasă la înregistrare).
         $producer->update($data);
         if ($request->boolean('categories_form')) {

@@ -135,6 +135,7 @@ class ProducerController extends Controller
             'products_hu' => ['nullable', 'string', 'max:3000'],
             'shop_url' => ['nullable', 'url', 'max:255'],
             'is_public' => ['nullable', 'boolean'],
+            'whatsapp_opt_in' => ['nullable', 'boolean'],
             'internal_notes' => ['nullable', 'string', 'max:5000'],
         ];
     }
@@ -163,6 +164,7 @@ class ProducerController extends Controller
             $producer = new Producer($fields);
             $producer->email = $email;
             $producer->is_public = $request->boolean('is_public');
+            $producer->whatsapp_opt_in = $request->boolean('whatsapp_opt_in');
             $producer->save();
             if ($request->boolean('categories_form')) {
                 $producer->syncCategories($request->input('category_ids', []));
@@ -319,6 +321,7 @@ class ProducerController extends Controller
         $data = $request->validate(array_merge($this->rules(), self::accountRules()));
         $data = collect($data)->except([...array_keys(self::accountRules()), 'category_ids'])->all();
         $data['is_public'] = $request->boolean('is_public');
+        $data['whatsapp_opt_in'] = $request->boolean('whatsapp_opt_in');
         $old = $producer->only(['preferred_language', 'brand_name', 'shop_url']);
         if ($data['brand_name'] !== $producer->brand_name) {
             $data['slug'] = Producer::uniqueSlug($data['brand_name'], $producer->id);

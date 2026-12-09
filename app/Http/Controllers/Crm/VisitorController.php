@@ -19,6 +19,7 @@ use App\Services\Checkin\CheckinService;
 use App\Services\Checkin\InteractionService;
 use App\Services\Export\TableExporter;
 use App\Services\Search\GlobalSearch;
+use App\Services\WhatsApp\WhatsAppService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -141,6 +142,7 @@ class VisitorController extends Controller
             'consent_terms' => ['accepted'],
             'newsletter' => ['nullable', 'boolean'],
             'marketing' => ['nullable', 'boolean'],
+            'whatsapp' => ['nullable', 'boolean'],
             'send_invite' => ['nullable', 'boolean'],
             ...self::visitRules(false),
         ], [
@@ -159,6 +161,7 @@ class VisitorController extends Controller
                 'preferred_language' => $data['preferred_language'],
                 'newsletter' => $request->boolean('newsletter'),
                 'marketing_consent' => $request->boolean('marketing'),
+                'whatsapp_consent' => $request->boolean('whatsapp') && ! empty($data['phone']),
                 // Parolă aleatorie, necunoscută: persoana își alege parola din invitație (sau rămâne doar cu card fizic / cod).
                 'password' => Str::random(48),
             ]);
@@ -170,6 +173,7 @@ class VisitorController extends Controller
                 ConsentType::Privacy->value => true,
                 ConsentType::Newsletter->value => $request->boolean('newsletter'),
                 ConsentType::Marketing->value => $request->boolean('marketing'),
+                ConsentType::Whatsapp->value => $request->boolean('whatsapp') && ! empty($data['phone']),
             ];
             foreach ($consents as $type => $granted) {
                 Consent::create([
@@ -218,8 +222,11 @@ class VisitorController extends Controller
             'phone' => ['nullable', 'string', 'max:40'],
             'city' => ['nullable', 'string', 'max:120'],
             'is_active' => ['nullable', 'boolean'],
+            'whatsapp_consent' => ['nullable', 'boolean'],
         ]);
         $data['is_active'] = $request->boolean('is_active');
+        $wa = $request->boolean('whatsapp_consent') && ! empty($data['phone']);
+        unset($data['whatsapp_consent']);
         $data['email'] = isset($data['email']) ? strtolower($data['email']) : null;
         if ($data['email'] !== $user->email) {
             $data['email_verified_at'] = null; // adresă nouă = neconfirmată
@@ -227,6 +234,7 @@ class VisitorController extends Controller
         $old = $user->only(array_keys($data));
         $user->update($data);
         AuditLogger::log('visitor.updated', $user, $old, $data);
+        WhatsAppService::setConsent($user->fresh(), $wa, 'crm', $request->ip());
 
         return back()->with('success', __('Cumpărătorul a fost actualizat.'));
     }

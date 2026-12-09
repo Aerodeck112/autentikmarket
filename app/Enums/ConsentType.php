@@ -10,6 +10,7 @@ enum ConsentType: string
     case Privacy = 'privacy';
     case Marketing = 'marketing';
     case Newsletter = 'newsletter';
+    case Whatsapp = 'whatsapp';
 
     public function label(): string
     {
@@ -18,6 +19,7 @@ enum ConsentType: string
             self::Privacy => __('Politica de confidențialitate'),
             self::Marketing => __('Comunicări de marketing'),
             self::Newsletter => __('Newsletter'),
+            self::Whatsapp => __('Mesaje WhatsApp'),
         };
     }
 }

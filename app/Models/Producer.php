@@ -42,6 +42,7 @@ class Producer extends Model implements HasPreferredLanguage
             'approved_at' => 'datetime',
             'is_public' => 'boolean',
             'campaigns_opt_out' => 'boolean',
+            'whatsapp_opt_in' => 'boolean',
         ];
     }
 

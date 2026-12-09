@@ -26,6 +26,7 @@ return [
         'privacy' => '1.0',
         'marketing' => '1.0',
         'newsletter' => '1.0',
+        'whatsapp' => '1.0',
     ],
 
     /*

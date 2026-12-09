@@ -355,6 +355,26 @@ Route::middleware(['auth', 'can:crm.access'])->prefix('crm')->name('crm.')->grou
         Route::post('/{campaign}/send-now', [Crm\CampaignController::class, 'sendNow'])->middleware('throttle:forms')->name('send-now');
     });
 
+    Route::middleware('can:campaigns.manage')->prefix('whatsapp')->name('whatsapp.')->group(function () {
+        Route::get('/', [Crm\WhatsAppController::class, 'index'])->name('index');
+        Route::put('/settings', [Crm\WhatsAppController::class, 'settings'])->name('settings');
+        Route::post('/settings/test', [Crm\WhatsAppController::class, 'testConnection'])->middleware('throttle:forms')->name('settings.test');
+        Route::post('/templates/sync', [Crm\WhatsAppController::class, 'syncTemplates'])->middleware('throttle:forms')->name('templates.sync');
+        Route::post('/reply', [Crm\WhatsAppController::class, 'reply'])->middleware('throttle:forms')->name('reply');
+        Route::post('/messages/{message}/handled', [Crm\WhatsAppController::class, 'handled'])->name('handled');
+        Route::post('/send-now', [Crm\WhatsAppController::class, 'sendNow'])->middleware('throttle:forms')->name('send-now');
+        Route::get('/campaigns/create', [Crm\WhatsAppController::class, 'create'])->name('create');
+        Route::post('/campaigns', [Crm\WhatsAppController::class, 'store'])->name('store');
+        Route::get('/campaigns/{campaign}', [Crm\WhatsAppController::class, 'show'])->name('show');
+        Route::get('/campaigns/{campaign}/edit', [Crm\WhatsAppController::class, 'edit'])->name('edit');
+        Route::put('/campaigns/{campaign}', [Crm\WhatsAppController::class, 'update'])->name('update');
+        Route::delete('/campaigns/{campaign}', [Crm\WhatsAppController::class, 'destroy'])->name('destroy');
+        Route::post('/campaigns/{campaign}/test', [Crm\WhatsAppController::class, 'test'])->middleware('throttle:forms')->name('test');
+        Route::post('/campaigns/{campaign}/start', [Crm\WhatsAppController::class, 'start'])->name('start');
+        Route::post('/campaigns/{campaign}/pause', [Crm\WhatsAppController::class, 'pause'])->name('pause');
+        Route::post('/campaigns/{campaign}/cancel', [Crm\WhatsAppController::class, 'cancel'])->name('cancel');
+    });
+
     Route::middleware('can:notifications.manage')->group(function () {
         Route::get('/automations', [Crm\AutomationController::class, 'index'])->name('automations.index');
         Route::get('/automations/templates/{template}/edit', [Crm\AutomationController::class, 'edit'])->name('automations.edit');
@@ -401,6 +421,10 @@ Route::middleware(['auth', 'can:crm.access'])->prefix('crm')->name('crm.')->grou
         Route::post('/{update}/rollback', [Crm\UpdateController::class, 'rollback'])->name('rollback');
     });
 });
+
+// Webhook Meta WhatsApp (verificare + statusuri și mesaje primite; POST semnat cu App Secret).
+Route::get('/webhooks/whatsapp', [Site\WhatsAppWebhookController::class, 'verify'])->name('webhooks.whatsapp');
+Route::post('/webhooks/whatsapp', [Site\WhatsAppWebhookController::class, 'receive'])->name('webhooks.whatsapp.receive');
 
 // Dezabonare din e-mailurile de campanie (link semnat, fără cont).
 Route::get('/campaigns/unsubscribe/{recipient}', [Site\CampaignUnsubscribeController::class, 'show'])->middleware('signed')->name('campaigns.unsubscribe');

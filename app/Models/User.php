@@ -51,6 +51,8 @@ class User extends Authenticatable implements HasPreferredLanguage, MustVerifyEm
             'password' => 'hashed',
             'preferred_language' => Language::class,
             'newsletter' => 'boolean',
+            'whatsapp_consent' => 'boolean',
+            'whatsapp_status_at' => 'datetime',
             'marketing_consent' => 'boolean',
             'is_active' => 'boolean',
         ];

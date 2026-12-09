@@ -9,7 +9,10 @@
             <x-input name="address" :label="__('Adresă')" :value="$producer->address" />
             <x-input name="city" :label="__('Localitate')" :value="$producer->city" />
             <x-input name="county" :label="__('Județ')" :value="$producer->county" />
-            <x-input name="phone" :label="__('Telefon')" :value="$producer->phone" />
+            <div>
+                <x-input name="phone" :label="__('Telefon')" :value="$producer->phone" />
+                <x-checkbox name="whatsapp_opt_in" :label="__('Acceptă mesaje pe WhatsApp')" :checked="(bool) $producer->whatsapp_opt_in" />
+            </div>
             <x-input name="email" type="email" label="E-mail" :value="$producer->email" :help="__('Opțional. Dacă îl completezi, producătorul primește invitație pe platformă.')" />
             <x-input name="website" type="url" label="Website" :value="$producer->website" />
             <x-input name="facebook" type="url" label="Facebook" :value="$producer->facebook" />

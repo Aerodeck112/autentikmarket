@@ -37,7 +37,10 @@
             <section class="border-t border-line pt-6">
                 <h2 class="text-xl">{{ __('Contact și social media') }}</h2>
                 <div class="mt-4 grid gap-4 sm:grid-cols-2">
-                    <x-input name="phone" :label="__('Telefon')" :value="$producer->phone" />
+                    <div>
+                        <x-input name="phone" :label="__('Telefon')" :value="$producer->phone" />
+                        <x-checkbox name="whatsapp_opt_in" :label="__('Accept mesaje de la Autentik Market pe WhatsApp')" :checked="(bool) $producer->whatsapp_opt_in" />
+                    </div>
                     <x-input name="email" type="email" :label="__('E-mail')" :value="$producer->email" />
                     <x-input name="website" type="url" :label="__('Website')" :value="$producer->website" placeholder="https://" />
                     <x-input name="facebook" type="url" label="Facebook" :value="$producer->facebook" placeholder="https://facebook.com/…" />

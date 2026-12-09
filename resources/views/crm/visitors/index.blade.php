@@ -34,7 +34,7 @@
                 @endphp
                 <tr>
                     <td><a href="{{ route('crm.visitors.show', $v) }}" class="font-medium hover:text-clay">{{ $v->name }}</a><p class="font-mono text-xs text-ink-soft">{{ $v->member_code }}@if ($v->city) · {{ $v->city }}@endif</p></td>
-                    <td class="text-sm">{{ $v->email ?: '—' }}<p class="text-xs text-ink-soft">{{ $v->phone }} <x-whatsapp-link :phone="$v->phone" label="" class="!px-1" /></p></td>
+                    <td class="text-sm">{{ $v->email ?: '—' }}<p class="text-xs text-ink-soft">{{ $v->phone }} <x-whatsapp-link :phone="$v->phone" label="" class="!px-1" />@if ($v->whatsapp_consent)<span class="ml-1 rounded-full bg-[#25D366]/15 px-1.5 text-[10px] font-semibold text-[#128C7E]" title="{{ __('Acceptă mesaje WhatsApp') }}">WA ✓</span>@endif @if ($v->whatsapp_status === 'invalid')<span class="ml-1 text-[10px] text-red-700">{{ __('fără WhatsApp') }}</span>@endif</p></td>
                     <td><x-lang-badge :lang="$v->preferred_language" /></td>
                     <td class="text-right font-semibold">{{ $v->checkins_count }}</td>
                     <td class="text-xs">

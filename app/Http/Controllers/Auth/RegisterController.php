@@ -117,6 +117,7 @@ class RegisterController extends Controller
             'privacy' => ['accepted'],
             'newsletter' => ['nullable', 'boolean'],
             'marketing' => ['nullable', 'boolean'],
+            'whatsapp' => ['nullable', 'boolean'],
         ], $extra), [
             'preferred_language.required' => __('Te rugăm să alegi limba în care dorești să comunicăm.'),
         ]);
@@ -135,6 +136,7 @@ class RegisterController extends Controller
             'newsletter' => (bool) ($data['newsletter'] ?? false),
             'marketing_consent' => (bool) ($data['marketing'] ?? false),
         ]);
+        $user->forceFill(['whatsapp_consent' => ! empty($data['whatsapp']) && $user->phone_key !== null])->save();
 
         // GDPR: consimțăminte SEPARATE, cu versiune, dată și IP.
         $consents = [
@@ -142,6 +144,7 @@ class RegisterController extends Controller
             ConsentType::Privacy->value => true,
             ConsentType::Newsletter->value => (bool) ($data['newsletter'] ?? false),
             ConsentType::Marketing->value => (bool) ($data['marketing'] ?? false),
+            ConsentType::Whatsapp->value => (bool) $user->whatsapp_consent,
         ];
         foreach ($consents as $type => $granted) {
             Consent::create([

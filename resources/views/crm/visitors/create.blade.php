@@ -19,6 +19,7 @@
                 <x-checkbox name="consent_terms" :label="__('Persoana a acceptat termenii și politica de confidențialitate')" :help="__('De exemplu pe formularul tipărit de la intrare. Acordul se înregistrează cu numele tău și data de azi.')" />
                 <x-checkbox name="newsletter" :label="__('Dorește newsletter')" :help="__('Bifează doar dacă persoana a cerut explicit.')" />
                 <x-checkbox name="marketing" :label="__('Acceptă comunicări despre târguri (marketing)')" :help="__('Bifează doar dacă persoana a cerut explicit.')" />
+                <x-checkbox name="whatsapp" :label="__('Acceptă mesaje pe WhatsApp')" :help="__('Bifează doar dacă persoana a acceptat explicit (ex. pe formularul de la târg). Necesită telefon.')" />
             </div>
             <div class="card card-pad space-y-3">
                 <h2 class="text-lg">{{ __('Vizită la târg (opțional)') }}</h2>

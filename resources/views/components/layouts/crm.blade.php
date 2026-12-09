@@ -28,6 +28,7 @@
         [__('Task-uri'), 'crm.tasks.index', 'tasks.view', 'M9 11l3 3 8-8M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9'],
         [__('Blog'), 'crm.blog.index', 'blog.manage', 'M4 4h16v16H4zM8 8h8M8 12h8M8 16h5'],
         [__('Campanii e-mail'), 'crm.campaigns.index', 'campaigns.manage', 'M3 7l9 6 9-6M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1z'],
+        ['WhatsApp', 'crm.whatsapp.index', 'campaigns.manage', 'M12 3a9 9 0 00-7.7 13.6L3 21l4.5-1.2A9 9 0 1012 3z'],
         [__('Automatizări'), 'crm.automations.index', 'notifications.manage', 'M13 2L3 14h9l-1 8 10-12h-9z'],
         [__('Rapoarte'), 'crm.reports.index', 'reports.view', 'M4 20V10m6 10V4m6 16v-7m4 7H2'],
         [__('Actualizări'), 'crm.updates.index', 'system.update', 'M4 4v6h6M20 20v-6h-6M5 15a7 7 0 0012 3m2-9A7 7 0 007 6'],
