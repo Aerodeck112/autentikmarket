@@ -124,7 +124,7 @@
     </div>
     <div class="relative z-10 border-t border-cream/10">
         <div class="container-site flex flex-col gap-3 py-6 text-xs text-cream/50 sm:flex-row sm:items-center sm:justify-between">
-            <p>© {{ date('Y') }} Autentik Market</p>
+            <p>© {{ date('Y') }} Autentik Market · <a lang="en" href="https://vitim.ro/servicii/site-uri-web" rel="noopener" target="_blank" class="hover:text-cream">Powered by VITIM</a></p>
             <div class="flex flex-wrap gap-4">
                 <a href="{{ lroute('legal.terms') }}" class="hover:text-cream">{{ __('Termeni și condiții') }}</a>
                 <a href="{{ lroute('legal.privacy') }}" class="hover:text-cream">{{ __('Confidențialitate') }}</a>
