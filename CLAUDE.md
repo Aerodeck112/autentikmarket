@@ -17,3 +17,10 @@ Platformă Laravel 13 (PHP ≥ 8.3) pentru târgul lunar Autentik Market. Ruleaz
 - `php artisan test` (SQLite in-memory) · pe MariaDB: `DB_CONNECTION=mariadb DB_DATABASE=… php vendor/bin/phpunit`
 - `vendor/bin/pint`
 - `php artisan release:build X.Y.Z` → `releases/dist/autentikmarket-update-X.Y.Z.zip`
+
+## Sarcină deschisă: conectarea cu panoul VITIM AI
+
+La următoarea versiune a proiectului, leagă conectorul `app/Support/Vitim.php` de aplicație, după pașii din
+`docs/INTEGRARE-VITIM-AI.md`: configurare, rută, middleware, semnal orar, un test, apoi pachetul de actualizare.
+Fișierul este deja în depozit și nu face nimic până atunci. Respectă regulile despre datele personale din acel
+document. După lansare, șterge această secțiune.
